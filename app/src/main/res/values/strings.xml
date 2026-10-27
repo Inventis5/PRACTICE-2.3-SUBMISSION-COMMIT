@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">VAT Calculator app</string>
+    <string name="Product_Name">Product name</string>
+    <string name="Price">Price</string>
+    <string name="VAT">VAT</string>
+    <string name="total_Price">Total price: %s</string>
+    <string name="product">Product</string>
+</resources>

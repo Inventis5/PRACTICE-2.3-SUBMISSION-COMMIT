@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VAT Calculator app</string>
+    <string name="Product_Name">Nombre producto</string>
+    <string name="Price">Precio</string>
+    <string name="VAT">IVA</string>
+    <string name="total_Price">Precio total: %s</string>
+    <string name="product">Producto</string>
+</resources>
