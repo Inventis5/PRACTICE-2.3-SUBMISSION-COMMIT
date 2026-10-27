@@ -47,9 +47,7 @@ fun EditField(icon: ImageVector, Text: String, modifier: Modifier = Modifier, la
             TextField(
                 value = state,
                 onValueChange = { state = it },
-                label = { Text(
-                    text = TODO()
-                ) },
+                label = { Text() },
             )
 
 
