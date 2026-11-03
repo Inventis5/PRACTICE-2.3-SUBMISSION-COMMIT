@@ -1,7 +1,8 @@
-package com.mateuginer.vatcalculatorapp.ui.theme
+package com.mateuginer.vatcalculatorapp.ui
 //Plantilla principal
 //noinspection SuspiciousImport
-import android.R
+
+import com.mateuginer.vatcalculatorapp.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,20 +27,25 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import com.mateuginer.vatcalculatorapp.ui.theme.Purple40
 import java.text.NumberFormat
+import com.mateuginer.vatcalculatorapp.ui.components.EditField
 
 @Composable
-fun ProductLayout(textoPrincipal: String, modifier: Modifier = Modifier) {
-    var amountInput by rememberSaveable { mutableStateOf("") }
+fun ProductLayout(modifier: Modifier = Modifier) {
+    var NameInput by rememberSaveable { mutableStateOf("") }
 
-    val amount = amountInput.toDoubleOrNull() ?: 0.8
+    var PriceInput by rememberSaveable { mutableStateOf("") }
+
+    var VATInput by rememberSaveable { mutableStateOf("") }
+    
+    val amount = PriceInput.toDoubleOrNull() ?: 0.8
     val VAT = calculateVAT(amount)
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(24.dp)
-            .background(Purple40),
+            .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -50,34 +56,32 @@ fun ProductLayout(textoPrincipal: String, modifier: Modifier = Modifier) {
 
         )
 
-        Editfield(
-            label = 1,
+        EditField(
+            label = R.string.Product_Name,
             leadingIcon = R.drawable.tienda,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            value = stringResource(R.string.Product_Name),
-            onValueChanged = { amountInput = it },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+            value = NameInput,
+            onValueChanged = { NameInput = it },
             modifier = Modifier.padding(bottom = 32.dp).fillMaxWidth()
         )
 
-        VerticalDivider()
 
-        Editfield(
-            label = 2,
+        EditField(
+            label = R.string.Price,
             leadingIcon = R.drawable.numerico,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            value = stringResource(R.string.Price),
-            onValueChanged = { amountInput = it },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            value = PriceInput,
+            onValueChanged = { PriceInput = it },
             modifier = Modifier.padding(bottom = 32.dp).fillMaxWidth()
         )
 
-        VerticalDivider()
 
-        Editfield(
-            label = 3,
+        EditField(
+            label = R.string.VAT,
             leadingIcon = R.drawable.porcentaje,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            value = stringResource(R.string.VAT),
-            onValueChanged = { amountInput = it },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            value = VATInput,
+            onValueChanged = { VATInput = it },
             modifier = Modifier.padding(bottom = 32.dp).fillMaxWidth()
         )
 
@@ -89,19 +93,7 @@ fun ProductLayout(textoPrincipal: String, modifier: Modifier = Modifier) {
     }
 }
 
-@Composable
-fun Editfield(
-    @StringRes label: Int,
-    @DrawableRes leadingIcon: Int,
-    keyboardOptions: KeyboardOptions,
-    value: String,
-    onValueChanged: (String)-> Unit,
-    modifier: Modifier = Modifier) {
-    
-}
-
-
-private fun calculateVAT(amount: Double, tipPercent: Double = 15.0): String {
+private fun calculateVAT(amount: Double, tipPercent: Double = 21.0): String {
     val Total = tipPercent / 100 * amount
     return NumberFormat.getCurrencyInstance().format(Total)
 }
