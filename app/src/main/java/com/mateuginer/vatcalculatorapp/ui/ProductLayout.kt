@@ -39,8 +39,12 @@ fun ProductLayout(modifier: Modifier = Modifier) {
 
     var VATInput by rememberSaveable { mutableStateOf("") }
     
+    //val amount = PriceInput.toDoubleOrNull() ?: 0.8
+    //val VAT = calculateVAT(amount)
+
     val amount = PriceInput.toDoubleOrNull() ?: 0.8
-    val VAT = calculateVAT(amount)
+    val IVaTotal = (VATInput.toDoubleOrNull()?.div(100))?.times(amount)
+    val Total = IVaTotal?.plus(amount);
 
     Column(
         modifier = modifier
@@ -85,10 +89,12 @@ fun ProductLayout(modifier: Modifier = Modifier) {
             modifier = Modifier.padding(bottom = 32.dp).fillMaxWidth()
         )
 
-        Text(
-            text = stringResource(R.string.total_Price, VAT),
-            style = MaterialTheme.typography.displaySmall
-        )
+        Total?.let {
+            Text(
+                text = stringResource(R.string.total_Price, it),
+                style = MaterialTheme.typography.displaySmall
+            )
+        }
         Spacer(modifier = Modifier.height(150.dp))
     }
 }
