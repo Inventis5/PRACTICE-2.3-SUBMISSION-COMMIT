@@ -42,9 +42,10 @@ fun ProductLayout(modifier: Modifier = Modifier) {
     //val amount = PriceInput.toDoubleOrNull() ?: 0.8
     //val VAT = calculateVAT(amount)
 
+    //Calculacion del Total
     val amount = PriceInput.toDoubleOrNull() ?: 0.8
     val IVaTotal = (VATInput.toDoubleOrNull()?.div(100))?.times(amount)
-    val Total = IVaTotal?.plus(amount);
+    val Total = IVaTotal?.plus(amount)
 
     Column(
         modifier = modifier
@@ -99,9 +100,7 @@ fun ProductLayout(modifier: Modifier = Modifier) {
     }
 }
 
-private fun calculateVAT(amount: Double, tipPercent: Double = 21.0): String {
-    val Total = tipPercent / 100 * amount
-    return NumberFormat.getCurrencyInstance().format(Total)
-}
+
+
 
 
