@@ -1,6 +1,5 @@
 package com.mateuginer.vatcalculatorapp.ui
 //Plantilla principal
-//noinspection SuspiciousImport
 
 import com.mateuginer.vatcalculatorapp.R
 import androidx.compose.foundation.background
@@ -25,9 +24,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
-import com.mateuginer.vatcalculatorapp.ui.theme.Purple40
 import java.text.NumberFormat
 import com.mateuginer.vatcalculatorapp.ui.components.EditField
 
@@ -42,14 +41,15 @@ fun ProductLayout(modifier: Modifier = Modifier) {
     //val amount = PriceInput.toDoubleOrNull() ?: 0.8
     //val VAT = calculateVAT(amount)
 
+    //Calculacion del Total
     val amount = PriceInput.toDoubleOrNull() ?: 0.8
     val IVaTotal = (VATInput.toDoubleOrNull()?.div(100))?.times(amount)
-    val Total = IVaTotal?.plus(amount);
+    val Total = IVaTotal?.plus(amount)
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(dimensionResource(R.dimen.padding_medium)),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -66,7 +66,7 @@ fun ProductLayout(modifier: Modifier = Modifier) {
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
             value = NameInput,
             onValueChanged = { NameInput = it },
-            modifier = Modifier.padding(bottom = 32.dp).fillMaxWidth()
+            modifier = Modifier.padding(dimensionResource(R.dimen.padding_small)).fillMaxWidth()
         )
 
 
@@ -76,9 +76,8 @@ fun ProductLayout(modifier: Modifier = Modifier) {
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             value = PriceInput,
             onValueChanged = { PriceInput = it },
-            modifier = Modifier.padding(bottom = 32.dp).fillMaxWidth()
+            modifier = Modifier.padding(dimensionResource(R.dimen.padding_small)).fillMaxWidth()
         )
-
 
         EditField(
             label = R.string.VAT,
@@ -86,7 +85,7 @@ fun ProductLayout(modifier: Modifier = Modifier) {
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             value = VATInput,
             onValueChanged = { VATInput = it },
-            modifier = Modifier.padding(bottom = 32.dp).fillMaxWidth()
+            modifier = Modifier.padding(dimensionResource(R.dimen.padding_small)).fillMaxWidth()
         )
 
         Total?.let {
@@ -98,10 +97,4 @@ fun ProductLayout(modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(150.dp))
     }
 }
-
-private fun calculateVAT(amount: Double, tipPercent: Double = 21.0): String {
-    val Total = tipPercent / 100 * amount
-    return NumberFormat.getCurrencyInstance().format(Total)
-}
-
 
