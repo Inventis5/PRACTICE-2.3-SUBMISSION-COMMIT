@@ -30,6 +30,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import java.text.NumberFormat
 import com.mateuginer.vatcalculatorapp.ui.components.EditField
 
+
 @Composable
 fun ProductLayout(modifier: Modifier = Modifier) {
     var NameInput by rememberSaveable { mutableStateOf("") }
